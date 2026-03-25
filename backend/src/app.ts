@@ -42,12 +42,12 @@ app.use('/api/todos', verifyToken, todoRoutes);
 app.use('/api/auth', authRoutes);
 
 //本番環境ではフロントエンドのビルド済みファイルを配信する
-if (process.env.NODE_ENV === 'producation') {
+if (process.env.NODE_ENV === 'production') {
   const staticDir = path.join(__dirname, '../../frontend/dist');
   app.use(express.static(staticDir));
-  app.get('/{*splat', (_, res) =>
-    res.sendFile(path.join(staticDir, 'index.html')),
-  );
+  app.get('*', (_, res) => {
+    res.sendFile(path.join(staticDir, 'index.html'));
+  });
 }
 
 // 定義したルート以外へのアクセスに対する処理。useのため、ほかのメソッドが実行されなかったとき
@@ -56,7 +56,7 @@ app.use((req: Request, res: Response) => {
   res.send('<h1>ページが見つかりませんでした</h1>');
 });
 
-['SIGINT', 'SIGTEEM', 'SIGHUP'].forEach((signal) => {
+['SIGINT', 'SIGTERM', 'SIGHUP'].forEach((signal) => {
   process.on(signal, async () => {
     console.log(`\n${signal}を受信。アプリケーションの終了処理中…`);
     await closePool();
