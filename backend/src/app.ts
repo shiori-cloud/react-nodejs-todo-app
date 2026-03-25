@@ -16,7 +16,7 @@ import type { Request, Response } from 'express';
 dotenv.config();
 
 // .envファイルの環境変数からポート番号を取得する
-const port = Number(process.env.Port) || 3000;
+const port = Number(process.env.PORT) || 3000;
 
 //環境変数からフロントエンドのURLを取得する
 const frontUrl = process.env.FRONT_URL ?? 'http://localhost:5173';
