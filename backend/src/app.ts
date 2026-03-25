@@ -49,8 +49,10 @@ if (process.env.NODE_ENV === 'production') {
 
   app.use(express.static(staticDir));
 
-  app.get('*', (_, res) => {
-    console.log('SPA fallback hit');
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/')) {
+      return next();
+    }
     res.sendFile(path.join(staticDir, 'index.html'));
   });
 }
