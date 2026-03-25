@@ -65,6 +65,6 @@ app.use((req: Request, res: Response) => {
 });
 
 // webサーバーを起動する
-app.listen(3000, () => {
-  console.log('Webサーバーが起動しました');
+app.listen(port, () => {
+  console.log(`Webサーバーが起動しました:${port}`);
 });
