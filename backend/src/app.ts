@@ -44,8 +44,13 @@ app.use('/api/auth', authRoutes);
 //本番環境ではフロントエンドのビルド済みファイルを配信する
 if (process.env.NODE_ENV === 'production') {
   const staticDir = path.join(__dirname, '../../frontend/dist');
+  console.log('NODE_ENV =', process.env.NODE_ENV);
+  console.log('staticDir =', staticDir);
+
   app.use(express.static(staticDir));
+
   app.get('*', (_, res) => {
+    console.log('SPA fallback hit');
     res.sendFile(path.join(staticDir, 'index.html'));
   });
 }
