@@ -205,7 +205,14 @@ function App() {
                     onSubmit={async (email, password) => {
                       try {
                         await login(email, password);
-                        setIsLoggedIn(true);
+
+                        const status = await fetchLoginStatus();
+                        setIsLoggedIn(status);
+
+                        if (!status) {
+                          alert('ログインに失敗しました。');
+                          return;
+                        }
                         alert('ログインしました。');
                         await syncTodos();
                       } catch (err) {
