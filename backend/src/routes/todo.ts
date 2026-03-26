@@ -11,6 +11,7 @@ interface Todo {
   title: string;
   completed: boolean;
   createdAt: Date;
+  updatedAt: Date;
 }
 
 //ルーティング操作用オブジェクト
@@ -30,7 +31,7 @@ function handleServerError(
 router.get('/', async (req: Request, res: Response) => {
   try {
     const sql =
-      'SELECT id,title,completed,created_at AS createdAt From todos WHERE user_id=? ORDER BY createdAt DESC';
+      'SELECT id,title,completed,created_at AS createdAt,updated_at AS updatedAt From todos WHERE user_id=? ORDER BY createdAt DESC';
     const params = [(req as any).user.id];
     const rows = await query<Todo>(sql, params);
     res.json(rows);
